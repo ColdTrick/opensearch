@@ -7,7 +7,9 @@ echo elgg_view('opensearch/admin/tabs');
 // form for inspect
 $form_vars = [
 	'method' => 'GET',
-	'action' => 'admin/opensearch/inspect',
+	'action' => elgg_generate_url('admin', [
+		'segments' => 'opensearch/inspect',
+	]),
 	'disable_security' => true,
 	'class' => 'mbl',
 ];
