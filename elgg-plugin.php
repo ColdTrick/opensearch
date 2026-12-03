@@ -9,7 +9,7 @@ require_once(__DIR__ . '/lib/functions.php');
 return [
 	'plugin' => [
 		'name' => 'OpenSearch',
-		'version' => '11.0',
+		'version' => '11.0.1',
 		'dependencies' => [
 			'search' => [
 				'position' => 'after',
