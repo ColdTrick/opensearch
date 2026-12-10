@@ -211,6 +211,9 @@ class IndexingService extends BaseClientService {
 				];
 				
 				if ((bool) elgg_trigger_event_results('index:entity:prevent', 'opensearch', $event_params, false)) {
+					// make sure the entity isn't in the index by accident (or previous logic)
+					$this->deleteEntity($entity);
+					
 					$this->markEntityDone($entity);
 				} else {
 					// not prevented so add to the next batch
@@ -276,6 +279,24 @@ class IndexingService extends BaseClientService {
 		// advance progress bar
 		if ($this->progress_bar instanceof ProgressBar) {
 			$this->progress_bar->advance();
+		}
+	}
+	
+	/**
+	 * Delete a single entity from the index
+	 *
+	 * @param \ElggEntity $entity entity to delete
+	 *
+	 * @return void
+	 */
+	protected function deleteEntity(\ElggEntity $entity): void {
+		try {
+			$this->getClient()->delete([
+				'id' => $entity->guid,
+				'index' => $this->getWriteAlias(),
+			]);
+		} catch (OpenSearchExceptionInterface $e) {
+			// don't do anything
 		}
 	}
 	
