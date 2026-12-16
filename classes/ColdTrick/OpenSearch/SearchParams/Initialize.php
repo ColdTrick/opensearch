@@ -142,8 +142,8 @@ trait Initialize {
 		
 		// global settings
 		$result['encoder'] = 'html';
-		$result['pre_tags'] = ['<strong class="search-highlight search-highlight-color1">'];
-		$result['post_tags'] = ['</strong>'];
+		$result['pre_tags'] = ['<span class="search-highlight search-highlight-color1">'];
+		$result['post_tags'] = ['</span>'];
 		$result['number_of_fragments'] = 3;
 		$result['fragment_size'] = 100;
 		$result['type'] = 'plain';
